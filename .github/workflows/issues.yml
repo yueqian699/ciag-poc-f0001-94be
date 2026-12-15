@@ -1,0 +1,18 @@
+name: Autocloser
+on:
+  issues:
+    types: [opened]
+jobs:
+  autoclose-cloud-token:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check issue description for invalid string
+        id: check_body
+        run: |
+          if [[ "${{ github.event.issue.body }}" == *"Invalid cloud password"* ]]; then
+            echo "contains_invalid_string=true" >> $GITHUB_ENV
+          elif [[ "${{ github.event.issue.body }}" == *"Invalid authentication data. Make sure you have created your 3rd party account via Tapo app."* ]]; then
+            echo "contains_invalid_string=true" >> $GITHUB_ENV
+          else
+            echo "contains_invalid_string=false" >> $GITHUB_ENV
+          fi
